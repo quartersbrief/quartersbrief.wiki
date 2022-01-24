@@ -16,3 +16,17 @@ These follow a naming convention: For the hull, the word '_Hull' is prefixed by 
 
 **Note**: There are some ships which do not follow this convention, especially older aircraft carriers. In them, the airplanes are actually called by their reference name (e.g. the torpedo bombers in PASA010_Ranger_1944 are called PAUB002_Grumman_TBF). It _appears_ that these are legacy files, possibly left over from before the CV rework, because there are also files for these ships that do follow the naming convention laid out above (e.g. in PASA106_Ranger, the torpedo bombers are called AB1_TorpedoBomber and AB2_TorpedoBomber, respectively).
 
+
+# Upgrade path
+
+The upgrade path for the ship is contained in `ShipUpgradeInfo`. It contains a series of arbitrarily-named children whose data establishes a series of upgrade paths that are linked together by the `prev` property and define the ship's configuration in its `components` field. An upgrade might change more than one component: For example, a hull upgrade often also changes the AA armament. 
+
+The children mentioned above have the following properties:
+|Property name|Type|Description|
+|-------------|----|-----------|
+|canBuy|boolean|Presumably, whether this upgrade is presented to the player or not. It might be a way to switch upgrades off without having to actually remove them from the game files.|
+|components|object|A set of key-value pairs where the key is the component being changed and the value is an array containing the name of the component definition(s) within the ship (e.g. `engine: [AB2_Engine]`). It is currently unclear why this is an array, usually, there seems to be only one.|
+|nextShips|array|An array of the ships that become unlocked after researching this upgrade.|
+|prev|string|The name of the upgrade definition that is required for this one to become available. `""` if none are required this is part of the stock configuration.|
+|ucType|string|Seems to always be the name of the component prefixed with an underscore.|
+
