@@ -1,0 +1,1 @@
+This wiki contains information on World of Warship data structures and on third-party tools to work with them. Most of the information in here is reverse engineered by looking at a bunch of their files and trying to fathom how they go together.
