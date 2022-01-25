@@ -19,4 +19,10 @@
 From looking at different modernization files, it _appears_ that all modifiers are factors. Their names give some indication of the value being modified, but not sufficiently so to fully automate their processing. They do seem to follow a naming convention: 
 - `GM` seems to always denote the main guns, 
 - `GT` the torpedo tubes, 
-- `GS` the secondary batteries, `AA` the AA suite, `PM` the magazines, `AS` the air strikes, `DC` the depth charges, and `SG` the steering gear. There seems to be no two-letter combination for the engine, but modifiers that affect it do tend to start with the word "engine".
+- `GS` the secondary batteries, 
+- `AA` the AA suite, 
+- `PM` the magazines, 
+- `AS` the air strikes, 
+- `DC` the depth charges, 
+- and `SG` the steering gear. 
+There seems to be no two-letter combination for the engine, but modifiers that affect it do tend to start with the word "engine".
