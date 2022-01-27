@@ -19,14 +19,16 @@ These follow a naming convention: For the hull, the word '_Hull' is prefixed by 
 
 # Upgrade path
 
-The upgrade path for the ship is contained in `ShipUpgradeInfo`. It contains a series of arbitrarily-named children whose data establishes a series of upgrade paths that are linked together by the `prev` property and define the ship's configuration in its `components` field. An upgrade might change more than one component: For example, a hull upgrade often also changes the AA armament. 
+The upgrade path for the ship is contained in `ShipUpgradeInfo`. It contains a series of arbitrarily-named children whose data establishes a series of upgrade paths that are linked together by the `prev` property and define the ship's configuration in their `components` field. An upgrade might change more than one component: For example, a hull upgrade often also changes the AA armament. 
 
 The children mentioned above have the following properties:
 |Property name|Type|Description|
 |-------------|----|-----------|
 |canBuy|boolean|Presumably, whether this upgrade is presented to the player or not. It might be a way to switch upgrades off without having to actually remove them from the game files.|
-|components|object|A set of key-value pairs where the key is the component being changed and the value is an array containing the name of the component definition(s) within the ship (e.g. `engine: [AB2_Engine]`). It is currently unclear why this is an array, usually, there seems to be only one.|
+|components|object|A set of key-value pairs where the key is the component being changed and the value is an array containing the names of the component definitions within the ship (e.g. `engine: [AB2_Engine]`). Most ships are pretty straightforward in this regard in that the array contains only one item. In those ships where this array contains several items, it denotes the component definitions the ship can have with this upgrade equipped. There must then be some other upgrade that will narrow this down.|
 |nextShips|array|An array of the ships that become unlocked after researching this upgrade.|
 |prev|string|The name of the upgrade definition that is required for this one to become available. `""` if none are required this is part of the stock configuration.|
 |ucType|string|Seems to always be the name of the component prefixed with an underscore.|
 
+The arrays contained under an upgrade's `components` signify the possible configurations the ship can take with this upgrade equipped. When the array contains just one item, the semantics of this are simple: There is only one possible configuration for this component, equipping the upgrade directly "sets" that component. When there are several, upgrades from the other paths must be consulted as well to narrow this down to just one. This is done by intersecting their arrays. Generally speaking, with any combination of upgrades that contains one upgrade from each path, the component must be unequivocal. 
+Because this assumption is fundamental to the code in this project, it is checked at app startup with `testUpgradeAreUnequivocal`.
