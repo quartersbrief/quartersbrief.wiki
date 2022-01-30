@@ -26,6 +26,7 @@ The children mentioned above have the following properties:
 |-------------|----|-----------|
 |canBuy|boolean|Presumably, whether this upgrade is presented to the player or not. It might be a way to switch upgrades off without having to actually remove them from the game files.|
 |components|object|A set of key-value pairs where the key is the component being changed and the value is an array containing the names of the component definitions within the ship (e.g. `engine: [AB2_Engine]`). Most ships are pretty straightforward in this regard in that the array contains only one item. In those ships where this array contains several items, it denotes the component definitions the ship can have with this upgrade equipped. There must then be some other upgrade that will narrow this down.|
+|disabledAbilities|array|An array of abilities (consumables) that the ship theoretically has, but that are unavailable with this upgrade. (For example, Defensive AA Fire only becomes available on Fletcher on the top hull.)|
 |nextShips|array|An array of the ships that become unlocked after researching this upgrade.|
 |prev|string|The name of the upgrade definition that is required for this one to become available. `""` if none are required this is part of the stock configuration.|
 |ucType|string|Seems to always be the name of the component prefixed with an underscore.|
