@@ -32,4 +32,4 @@ The children mentioned above have the following properties:
 |ucType|string|Seems to always be the name of the primarily affected component prefixed with an underscore.|
 
 The arrays contained under an module's `components` signify the possible configurations the ship can take with this module equipped. When the array contains just one item, the semantics of this are simple: There is only one possible configuration for this component, equipping the module directly "sets" that component. When there are several, module from the other lines must be consulted as well to narrow this down to just one. This is done by intersecting their arrays. Generally speaking, with any combination of modules that contains one module from each path, the component must be unambiguous. 
-Because this assumption is fundamental to the code in this project, it is checked at app startup with `testModulesAreUnambiguous`.
+Because this assumption is fundamental to the code in this project, it is checked at app startup with `assertModulesAreUnambiguous`.
